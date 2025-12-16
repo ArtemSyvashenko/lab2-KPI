@@ -1,0 +1,70 @@
+@startuml
+left to right direction
+
+actor "User" as User
+actor "Admin" as Admin
+
+' ==== User Use Cases ====
+usecase "sign up" as UC_SignUp
+usecase "sign up using email & password" as UC_SignUpEmail
+usecase "sign up via Google" as UC_SignUpGoogle
+
+usecase "log in" as UC_Login
+usecase "log in using email & password" as UC_LoginEmail
+usecase "log in via Google" as UC_LoginGoogle
+
+usecase "get book info" as UC_GetBookInfo
+usecase "get author info" as UC_GetAuthorInfo
+usecase "search book" as UC_SearchBook
+
+usecase "loan book" as UC_LoanBook
+usecase "return book" as UC_ReturnBook
+usecase "get loan info" as UC_GetLoanInfo
+
+usecase "ask admin" as UC_AskAdmin
+
+' ==== Admin Use Cases ====
+usecase "log in" as UC_AdminLogin
+usecase "log in using email & password" as UC_AdminLoginEmail
+usecase "support user" as UC_SupportUser
+usecase "manage books" as UC_ManageBooks
+usecase "manage loans" as UC_ManageLoans
+
+
+' ==== Associations (from actors) ====
+User -- UC_SignUp
+User -- UC_Login
+User -- UC_GetBookInfo
+User -- UC_GetAuthorInfo
+User -- UC_SearchBook
+User -- UC_LoanBook
+User -- UC_ReturnBook
+User -- UC_GetLoanInfo
+User -- UC_AskAdmin
+
+Admin -- UC_AdminLogin
+Admin -- UC_SupportUser
+Admin -- UC_ManageBooks
+Admin -- UC_ManageLoans
+
+
+' ==== Extends ====
+UC_SignUpEmail ..> UC_SignUp : <<extend>>
+UC_SignUpGoogle ..> UC_SignUp : <<extend>>
+
+UC_LoginEmail ..> UC_Login : <<extend>>
+UC_LoginGoogle ..> UC_Login : <<extend>>
+
+UC_AdminLoginEmail ..> UC_AdminLogin : <<extend>>
+
+
+' ==== Use (include-like) ====
+UC_AskAdmin   ..> UC_SupportUser  : <<use>>
+
+UC_GetBookInfo ..> UC_ManageBooks : <<use>>
+
+UC_LoanBook   ..> UC_ManageLoans  : <<use>>
+UC_ReturnBook ..> UC_ManageLoans  : <<use>>
+UC_GetLoanInfo ..> UC_ManageLoans : <<use>>
+
+@enduml
